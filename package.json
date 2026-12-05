@@ -1,0 +1,19 @@
+{
+  "name": "chefuniteplus",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspace @chefuniteplus/api",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:migrate": "npm run db:migrate --workspace @chefuniteplus/api",
+    "admin:create": "npm run admin:create --workspace @chefuniteplus/api"
+  }
+}

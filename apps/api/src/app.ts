@@ -1,0 +1,10 @@
+import express from 'express';import helmet from 'helmet';import cookieParser from 'cookie-parser';
+import { auth } from './auth.js';import { business } from './business.js';import { files } from './files.js';import { loadSession,csrf,requireAuth,requireReady,dpgReadOnly } from './session.js';import { errorHandler } from './errors.js';import { limit } from './limits.js';
+export const app=express();app.disable('x-powered-by');app.set('trust proxy',1);
+app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'none'"],frameAncestors:["'none'"]}},hsts:{maxAge:31536000,includeSubDomains:true,preload:false},referrerPolicy:{policy:'strict-origin-when-cross-origin'}}));
+app.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');res.on('finish',()=>{if([401,403,404,429,500].includes(res.statusCode))console.log(JSON.stringify({event:'http_failure',status:res.statusCode,at:new Date().toISOString()}));});next();});
+app.get('/api/health',(_req,res)=>res.json({status:'ok'}));
+app.use('/api',limit('global',300,60000),express.json({limit:'64kb'}),cookieParser(),loadSession,csrf);
+app.use('/api/auth',auth);
+app.use('/api',requireAuth,requireReady,dpgReadOnly,business,files);
+app.use((_req,res)=>res.status(404).json({error:'Ressource introuvable'}));app.use(errorHandler);

@@ -1,0 +1,3 @@
+import argon2 from 'argon2';import { pool } from './db.js';import { passwordAllowed } from './password.js';import { z } from 'zod';
+const email=z.email().parse(process.env.ADMIN_EMAIL);const name=z.string().min(2).parse(process.env.ADMIN_NAME);const password=z.string().min(15).max(128).parse(process.env.ADMIN_PASSWORD);await passwordAllowed(password);
+try{const hash=await argon2.hash(password,{type:argon2.argon2id,memoryCost:65536,timeCost:3,parallelism:1});await pool.query("INSERT INTO users(email,name,password_hash,role,status,email_verified) VALUES($1,$2,$3,'admin','active',true)",[email.toLowerCase(),name,hash]);console.log('Administrateur créé. Activation 2FA obligatoire à la première connexion.');}finally{await pool.end();}

@@ -1,0 +1,4 @@
+import pg from 'pg';import { readFile } from 'node:fs/promises';import { fileURLToPath } from 'node:url';
+const c=new pg.Client({connectionString:process.env.MIGRATION_DATABASE_URL,ssl:process.env.DB_TLS==='true'?{rejectUnauthorized:true}:false});
+await c.connect();try{await c.query('SELECT pg_advisory_lock(723104)');await c.query('CREATE TABLE IF NOT EXISTS schema_migrations(version text PRIMARY KEY,applied_at timestamptz DEFAULT now())');
+const {rows}=await c.query("SELECT version FROM schema_migrations WHERE version='001'");if(!rows.length){await c.query(await readFile(fileURLToPath(new URL('../db/001_schema.sql',import.meta.url)),'utf8'));await c.query("INSERT INTO schema_migrations(version) VALUES('001')");}await c.query('REVOKE ALL ON schema_migrations FROM chefunite_app');console.log('Migrations appliquées');}finally{await c.query('SELECT pg_advisory_unlock(723104)');await c.end();}
