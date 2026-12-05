@@ -43,7 +43,7 @@
     "@types/nodemailer": "^7.0.1",
     "@types/qrcode": "^1.5.5",
     "@types/pdfkit": "^0.17.3",
-    "@electric-sql/pglite": "^0.3.14",
+    "@electric-sql/pglite": "^0.6.1",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0",
     "@types/pngjs": "^6.0.5"
