@@ -16,7 +16,7 @@
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "express-rate-limit": "^8.0.1",
-    "rate-limit-redis": "^4.2.1",
+    "rate-limit-redis": "^6.0.2",
     "cookie-parser": "^1.4.7",
     "argon2": "^0.44.0",
     "pg": "^8.16.3",
